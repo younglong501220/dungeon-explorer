@@ -1,0 +1,6 @@
+{
+  "name": "地城翻牌冒險者 (Dungeon Explorer)",
+  "description": "融合《地城之日》與迷霧探索的格子 RPG 冒險遊戲。探索迷霧、擊潰魔物、升級裝備，挑戰深淵黑龍！",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

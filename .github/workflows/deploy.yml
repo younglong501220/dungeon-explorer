@@ -1,0 +1,56 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+      - master
+  workflow_dispatch:
+
+# 設定 GitHub Pages 所需之部署權限
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# 允許同時只有一個部署工作在執行，若有新的推動則取消舊的
+concurrency:
+  group: 'pages'
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # 使用 Node.js 22 版本，且移除強制依賴 lockfile 的快取設定 (不設定 cache: 'npm')
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # 使用標準的 npm install，無論倉庫內是否有 package-lock.json 都能順暢完成依賴安裝
+      - name: Install dependencies
+        run: npm install
+
+      # 執行 Vite 正式環境建置 (輸出至 ./dist)
+      - name: Build project with Vite
+        run: npm run build
+
+      - name: Upload artifact for GitHub Pages
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: './dist'
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
