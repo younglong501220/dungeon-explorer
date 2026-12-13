@@ -437,6 +437,8 @@ export default function App() {
 
       {/* Main Game Container */}
       <main className="w-full max-w-xl flex flex-col items-center gap-3">
+        {/* 手機上：狀態列＋地城盤面＋方向鍵一起縮放到一屏內 */}
+        <div data-fit="block" className="w-full flex flex-col items-center gap-3">
         {/* Top Status Panel */}
         <StatusPanel
           player={player}
@@ -456,6 +458,7 @@ export default function App() {
 
         {/* Mobile On-Screen D-Pad */}
         <MobileControls onMove={moveByOffset} />
+        </div>
 
         {/* Adventure / Combat Log */}
         <CombatLog logs={logs} onClear={() => setLogs([])} />
